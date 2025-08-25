@@ -1,36 +1,196 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Todo App Frontend
 
-## Getting Started
+Modern Next.js application for managing tasks with beautiful UI and responsive design.
 
-First, run the development server:
+## Features
 
+- **Modern UI**: Beautiful dark theme with gradient accents
+- **Responsive Design**: Works on all screen sizes
+- **Real-time Updates**: Optimistic UI updates for better UX
+- **Type Safety**: Full TypeScript implementation
+- **Modern Styling**: Tailwind CSS with custom design system
+
+## Tech Stack
+
+- Next.js 15 (App Router)
+- TypeScript
+- Tailwind CSS
+- React Hooks
+- Modern CSS features
+
+## Prerequisites
+
+- Node.js 18+
+- Git
+- Backend API running (see backend repo)
+
+## Quick Start
+
+### 1. Clone Repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <your-frontend-repo-url>
+cd todo-app-frontend
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install Dependencies
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Setup Environment
+```bash
+cp env.local.example .env.local
+# Edit .env.local if you need to change the API URL
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 4. Start Development Server
+```bash
+npm run dev
+```
 
-## Learn More
+The app will be available at `http://localhost:3000`
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+frontend/
+├── src/
+│   ├── app/                    # Next.js App Router
+│   │   ├── page.tsx           # Home page
+│   │   ├── create/            # Create task page
+│   │   └── edit/[id]/         # Edit task page
+│   ├── components/             # Reusable components
+│   │   ├── TaskCard.tsx       # Individual task display
+│   │   └── TaskForm.tsx       # Task creation/editing form
+│   └── lib/                    # Utilities
+│       └── api.ts             # API client functions
+├── public/
+│   └── icon/                  # SVG icons
+└── tailwind.config.ts         # Tailwind configuration
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Pages
 
-## Deploy on Vercel
+### Home Page (`/`)
+- Display all tasks
+- Task completion toggle
+- Delete tasks
+- Task summary (total/completed)
+- Create task button
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Create Task (`/create`)
+- Task title input
+- Color selection (8 colors)
+- Form validation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Edit Task (`/edit/[id]`)
+- Pre-filled form with existing data
+- Update task details
+- Same color selection
+
+## Components
+
+### TaskCard
+- Displays individual task
+- Checkbox for completion toggle
+- Delete button
+- Responsive design
+
+### TaskForm
+- Reusable form component
+- Title input validation
+- Color picker with visual feedback
+
+## API Integration
+
+The frontend communicates with the backend API:
+
+- **Base URL**: Configurable via environment variable
+- **Endpoints**: `/tasks` for CRUD operations
+- **Error Handling**: Graceful error states
+- **Loading States**: User feedback during operations
+
+## Styling
+
+### Design System
+- **Colors**: Custom color palette defined in Tailwind config
+- **Typography**: Consistent font weights and sizes
+- **Spacing**: Systematic spacing scale
+- **Responsive**: Mobile-first approach
+
+### Key Classes
+- `bg-body-background` - Main background
+- `bg-header-background` - Header background
+- `bg-button-bluedark` - Primary button color
+- `text-text1`, `text-text2` - Text colors
+
+## Available Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm start` - Start production server
+- `npm run lint` - Run ESLint
+
+## Environment Variables
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `NEXT_PUBLIC_API_URL` | Backend API URL | `http://localhost:4000` |
+
+## Development
+
+### Adding New Features
+1. Create components in `src/components/`
+2. Add pages in `src/app/`
+3. Update API functions in `src/lib/api.ts`
+4. Test responsiveness on different screen sizes
+
+### Styling Guidelines
+- Use Tailwind utility classes
+- Follow the established color system
+- Ensure mobile-first responsive design
+- Maintain consistent spacing and typography
+
+## Build & Deploy
+
+### Production Build
+```bash
+npm run build
+npm start
+```
+
+### Deployment Options
+- Vercel (recommended for Next.js)
+- Netlify
+- AWS Amplify
+- Docker containers
+
+## Troubleshooting
+
+### Common Issues
+
+**API Connection Errors**
+- Ensure backend is running on correct port
+- Check `NEXT_PUBLIC_API_URL` in `.env.local`
+- Verify CORS settings on backend
+
+**Build Errors**
+- Clear `.next` folder: `rm -rf .next`
+- Reinstall dependencies: `rm -rf node_modules && npm install`
+
+**Styling Issues**
+- Verify Tailwind CSS is properly configured
+- Check if custom colors are defined in config
+- Ensure PostCSS is configured correctly
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
+
+## License
+
+This project is part of a job interview assessment.
